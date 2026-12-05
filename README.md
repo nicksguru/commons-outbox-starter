@@ -58,37 +58,36 @@ so `guru.nicks.commons.outbox.OutboxActions` lives at `docs/guru/nicks/commons/o
 
 #### `guru.nicks.commons.outbox` — outbox pattern API
 
-| Class | Purpose |
-|---|---|
-| [OutboxActions](docs/guru/nicks/commons/outbox/OutboxActions.md) | Schedule actions in `TransactionOutbox`: proxy calls persist on transaction commit, retry on failure |
-| [TransactionOutboxBackgroundJob](docs/guru/nicks/commons/outbox/TransactionOutboxBackgroundJob.md) | Scheduled flusher retrying pending outbox tasks across all app instances |
+| Class                                                                                              | Purpose                                                                                              |
+|----------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
+| [OutboxActions](docs/guru/nicks/commons/outbox/OutboxActions.md)                                   | Schedule actions in `TransactionOutbox`: proxy calls persist on transaction commit, retry on failure |
+| [TransactionOutboxBackgroundJob](docs/guru/nicks/commons/outbox/TransactionOutboxBackgroundJob.md) | Scheduled flusher retrying pending outbox tasks across all app instances                             |
 
 #### `guru.nicks.commons.outbox.config` — auto-configuration
 
-| Class | Purpose |
-|---|---|
+| Class                                                                                                     | Purpose                                                                         |
+|-----------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|
 | [CommonsOutboxAutoConfiguration](docs/guru/nicks/commons/outbox/config/CommonsOutboxAutoConfiguration.md) | Wires `TransactionOutbox`, `Persistor` (JPA only) and the SQL dialect converter |
 
 #### `guru.nicks.commons.outbox.domain` — configuration and events
 
-| Class | Purpose |
-|---|---|
-| [TransactionOutboxProperties](docs/guru/nicks/commons/outbox/domain/TransactionOutboxProperties.md) | `transaction-outbox.*` properties: dialect, serialization, retries, delays, blocking |
-| [TransactionOutboxTaskBlockedEvent](docs/guru/nicks/commons/outbox/domain/TransactionOutboxTaskBlockedEvent.md) | Spring event published when a task is blocked after too many retry failures |
+| Class                                                                                                           | Purpose                                                                              |
+|-----------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|
+| [TransactionOutboxProperties](docs/guru/nicks/commons/outbox/domain/TransactionOutboxProperties.md)             | `transaction-outbox.*` properties: dialect, serialization, retries, delays, blocking |
+| [TransactionOutboxTaskBlockedEvent](docs/guru/nicks/commons/outbox/domain/TransactionOutboxTaskBlockedEvent.md) | Spring event published when a task is blocked after too many retry failures          |
 
 #### `guru.nicks.commons.outbox.listener` — event listeners
 
-| Class | Purpose |
-|---|---|
+| Class                                                                                                                   | Purpose                                                                   |
+|-------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------|
 | [TransactionOutboxTaskBlockedListener](docs/guru/nicks/commons/outbox/listener/TransactionOutboxTaskBlockedListener.md) | Unblocks blocked tasks when `transaction-outbox.unblockBlockedTasks=true` |
 
 ## AI Tip
 
 Grab a 10% discount on **GLM Coding Plan**.
 
-🚀 Full support for 10+ top coding tools such as Claude Code, Cursor, Cline, Kilo Code, Roo Code, Sweep AI - starting at
-just $3 per month. **[Subscribe now](https://z.ai/subscribe?ic=FQFBJRY7RM)** and take advantage of the limited-time
-offer.
+🚀 Full support for 10+ top coding tools such as Claude Code, Cursor, Cline, Kilo Code, Roo Code.
+**[Subscribe now](https://z.ai/subscribe?ic=FQFBJRY7RM)** and take advantage of the limited-time offer.
 
 ![score](assets/glm47-score.png)
 
