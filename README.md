@@ -51,6 +51,37 @@ To browse the API documentation, click [here](https://nicks.guru/commons/commons
 This software adheres to the BDD (Behavior-Driven Development) approach. See module usage examples in Cucumber
 test [scenarios](src/test/resources/cucumber/) and [steps](src/test/java/guru/nicks/cucumber/).
 
+### Usage Examples
+
+Copy-paste-ready boilerplate for the classes of this module, one page per class (docs mirror the package structure,
+so `guru.nicks.commons.outbox.OutboxActions` lives at `docs/guru/nicks/commons/outbox/OutboxActions.md`).
+
+#### `guru.nicks.commons.outbox` — outbox pattern API
+
+| Class | Purpose |
+|---|---|
+| [OutboxActions](docs/guru/nicks/commons/outbox/OutboxActions.md) | Schedule actions in `TransactionOutbox`: proxy calls persist on transaction commit, retry on failure |
+| [TransactionOutboxBackgroundJob](docs/guru/nicks/commons/outbox/TransactionOutboxBackgroundJob.md) | Scheduled flusher retrying pending outbox tasks across all app instances |
+
+#### `guru.nicks.commons.outbox.config` — auto-configuration
+
+| Class | Purpose |
+|---|---|
+| [CommonsOutboxAutoConfiguration](docs/guru/nicks/commons/outbox/config/CommonsOutboxAutoConfiguration.md) | Wires `TransactionOutbox`, `Persistor` (JPA only) and the SQL dialect converter |
+
+#### `guru.nicks.commons.outbox.domain` — configuration and events
+
+| Class | Purpose |
+|---|---|
+| [TransactionOutboxProperties](docs/guru/nicks/commons/outbox/domain/TransactionOutboxProperties.md) | `transaction-outbox.*` properties: dialect, serialization, retries, delays, blocking |
+| [TransactionOutboxTaskBlockedEvent](docs/guru/nicks/commons/outbox/domain/TransactionOutboxTaskBlockedEvent.md) | Spring event published when a task is blocked after too many retry failures |
+
+#### `guru.nicks.commons.outbox.listener` — event listeners
+
+| Class | Purpose |
+|---|---|
+| [TransactionOutboxTaskBlockedListener](docs/guru/nicks/commons/outbox/listener/TransactionOutboxTaskBlockedListener.md) | Unblocks blocked tasks when `transaction-outbox.unblockBlockedTasks=true` |
+
 ## AI Tip
 
 Grab a 10% discount on **GLM Coding Plan**.
