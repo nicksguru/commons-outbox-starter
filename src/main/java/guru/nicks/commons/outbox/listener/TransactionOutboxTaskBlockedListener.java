@@ -13,6 +13,10 @@ import org.springframework.transaction.annotation.Transactional;
 /**
  * Listens to {@link TransactionOutboxTaskBlockedEvent} and unblocks the task if
  * {@link TransactionOutboxProperties#isUnblockBlockedTasks()} is {@code true}.
+ * <p>
+ * WARNING: with {@code transaction-outbox.unblock-blocked-tasks=true}, a permanently failing task retries forever - the
+ * {@code ERROR}-level log lines written by this listener are the intended alerting hook: configure your log-based
+ * alerting to fire on them.
  */
 @Component
 @RequiredArgsConstructor
@@ -30,9 +34,18 @@ public class TransactionOutboxTaskBlockedListener implements ApplicationListener
             return;
         }
 
-        log.warn("Task '{}' was blocked due to excessive number of failed attempts. "
-                + "Unblocking and resetting the number of attempts to resume retries.", event.getTask().getId());
-        transactionOutbox.unblock(event.getTask().getId());
+        // ERROR level on purpose (see the class Javadoc): a permanently failing task would otherwise retry forever
+        // and stay invisible
+        log.error("OUTBOX TASK BLOCKED: task '{}' exceeded the max number of failed attempts; unblocking it to resume "
+                        + "retries (set 'transaction-outbox.unblock-blocked-tasks=false' to stop infinite retries)",
+                event.getTask().getId());
+
+        boolean unblocked = transactionOutbox.unblock(event.getTask().getId());
+
+        if (!unblocked) {
+            log.error("OUTBOX TASK BLOCKED: failed to unblock task '{}' (it may have vanished or been concurrently "
+                    + "re-processed)", event.getTask().getId());
+        }
     }
 
 }
